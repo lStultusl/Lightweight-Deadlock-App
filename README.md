@@ -12,7 +12,16 @@ The fetched data will be parsed and put into a readable page for the user.
 PySide6, requests, QThread, Deadlock API
 
 # Setup Instructions
-Go to the releases page on the Github and download the latest build version. To run the app, simply open the .exe file. From there, you may find the player you want to look-up by getting their SteamID32 (which is also their friend code).
+Go to the releases page on the Github and download the latest build version. To run the app, simply open the .exe file. From there, you may find the player you want to look-up by getting their SteamID32 (which is also their friend code).\
+If you want to clone or fork the repo, you can easily do so on your machine with git clone, or Github Desktop or VS Code. If you want to test the API endpoints, in the IDE terminal type "Python api.py STEAM_32_ID_HERE". 
+If you want to run the app in the IDE without fully recompiling the program for a new build, run "Python main.py".\
+
+A good test ID to use is: 278919272\
+The results should say this person is Eternus 6 (this may change depending on if they climb or fall ranks), and they will have at least 500 games on Haze, assuming the Deadlock API doesn't clear their servers.\
+
+If you want a second opinion/ID: 244594604\
+This player should be unranked (may change).
+
 
 # MVP Roadmap
 Initial commit with basic project files, README, starter file setup - [x]\
