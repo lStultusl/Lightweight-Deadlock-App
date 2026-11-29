@@ -9,6 +9,9 @@ BASE_URL = os.environ.get("DEADLOCK_API", "https://api.deadlock-api.com")
 TIMEOUT = 15
 MAX_RETRIES = 3
 
+# Simple cache, will be cleared when the application closes.
+_cache = {}
+
 class ApiErrorException(Exception):
     """General API failure."""
 
@@ -60,9 +63,11 @@ def get_profile(accountID, apiKey=None):
 def get_mmr(accountID, apiKey=None):
     return _get_data("/v1/players/mmr", {"account_ids": accountID}, apiKey)
 
-def get_hero_stats(accountID, apiKey=None):
-    return _get_data("/v1/players/hero-stats", {"account_ids": accountID}, apiKey)
-
+# Stores searched stats temporarily in memory.
+def get_hero_stats(account_id, api_key=None):
+    if account_id not in _cache:
+        _cache[account_id] = _get_data("/v1/players/hero-stats", {"account_ids": account_id}, api_key)
+    return _cache[account_id]
 
 # Code for a quick terminal test, might want to remove later.
 if __name__ == "__main__":

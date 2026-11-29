@@ -20,15 +20,14 @@ Write the API fetching code, taking Steam ID to retrieve match history and data 
 Basic error handling, terminal testing - [x]\
 Minimal window, contains search bar and button, with a result label that prints API output - [x]\
 Moves API calls onto a worker thread to allow more flexibility with the frontend during the fetching process - [x]\
-Core viewing with basic profile summary: top heroes, recent matches list. Readable frontend - [ ]\
-Implement caching and front-end error messages for repeat or failed lookups - [ ]\
-Package the program, fix up REAME - [ ]\
-Official release on Github - [ ]
+Core viewing with basic profile summary: top heroes, matches data. Readable frontend - [X]\
+Implement caching and front-end error messages for repeat or failed lookups - [X]\
+Package the program, fix up REAME - [X]\
+Official release on Github - [X]
 
 
 # Video demo
 This is to be done.
-
 
 # Extra features to Add Later
 

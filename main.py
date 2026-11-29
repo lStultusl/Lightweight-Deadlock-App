@@ -3,12 +3,15 @@
 import sys
 import api
 import json
+import os
 
 from PySide6.QtWidgets import (QApplication, QWidget, QVBoxLayout, QHBoxLayout, QLineEdit, QPushButton, QTextEdit, QLabel)
 from PySide6.QtCore import (QObject, QRunnable, QThreadPool, Signal)
 from datetime import datetime, timezone
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QTableWidget, QTableWidgetItem, QHeaderView
+from PySide6.QtGui import QIcon
+
 
 # Columns of fetched states for searched player
 COLUMNS = ["Hero ID", "Matches", "Win %", "KDA", "Dmg/min", "Last played"]
@@ -174,9 +177,16 @@ class MainWindow(QWidget):
         self.status.setText(message)
         self.button.setEnabled(True)
 
+# This is for adding the icon to OS and taskbar for the app.
+def resource_path(relative):
+    
+    base = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
+    return os.path.join(base, relative)
+
 # Actually starts the GUI window to run for the user.
 if __name__ == "__main__":
     app = QApplication(sys.argv)
+    app.setWindowIcon(QIcon(resource_path("icon.ico")))
     win = MainWindow()
     win.show()
     sys.exit(app.exec())
