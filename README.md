@@ -12,7 +12,7 @@ The fetched data will be parsed and put into a readable page for the user.
 PySide6, requests, QThread, Deadlock API
 
 # Setup Instructions
-This is to be done.
+Go to the releases page on the Github and download the latest build version. To run the app, simply open the .exe file. From there, you may find the player you want to look-up by getting their SteamID32 (which is also their friend code).
 
 # MVP Roadmap
 Initial commit with basic project files, README, starter file setup - [x]\
@@ -27,7 +27,7 @@ Official release on Github - [X]
 
 
 # Video demo
-This is to be done.
+https://youtu.be/ZrVZ2fz-HX0
 
 # Extra features to Add Later
 
