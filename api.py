@@ -42,6 +42,10 @@ def _get_data(path, params=None, apiKey=None):
             # Sleeps longer per attempt, avoids sending too many requests too quickly to a busy server. This is generally good networking practice.
             time.sleep(2 * attempt)
             continue
+        if resp.status_code == 400:
+            raise ApiErrorException("Invalid account ID.")
+        if resp.status_code == 403:
+            raise ApiErrorException("This player's data is protected or unavailable.")
         if resp.status_code == 404:
             raise PlayerNotFoundException("Player not found.")
         if not resp.ok:
@@ -55,13 +59,20 @@ def _get_data(path, params=None, apiKey=None):
             raise PlayerNotFoundException("No available data for that player.")
         return data
 
+def fetch_player(accountID, apiKey=None):
+    heroes = get_hero_stats(accountID, apiKey)
+    try:
+        rank = get_rank(accountID, apiKey)
+    except ApiErrorException:
+        rank = None
+    return {"heroes": heroes, "rank": rank}
 
 # Note: When a function has =None in a parameter, it means the parameter is optional when calling the function.
 def get_profile(accountID, apiKey=None):
     return _get_data("/v1/players/steam", {"account_ids": accountID}, apiKey)
 
-def get_mmr(accountID, apiKey=None):
-    return _get_data("/v1/players/mmr", {"account_ids": accountID}, apiKey)
+def get_rank(accountID, apiKey=None):
+    return _get_data(f"/v1/players/{accountID}/rank", None, apiKey)
 
 # Stores searched stats temporarily in memory.
 def get_hero_stats(account_id, api_key=None):
@@ -76,7 +87,7 @@ if __name__ == "__main__":
 
     # Puts together command line arguments
     acct = int(sys.argv[1]) if len(sys.argv) > 1 else int(input ("Account ID: "))
-    for name, fn in [("profile", get_profile), ("mmr", get_mmr), ("hero stats", get_hero_stats)]:
+    for name, fn in [("profile", get_profile), ("rank", get_rank), ("hero stats", get_hero_stats)]:
         print(f"--- {name} ---")
         try:
             # Prints the fetched data values, limits it to 3000 characters.

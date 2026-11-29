@@ -65,6 +65,23 @@ HERO_MAPPING = {
     87 : "Nurse Harrow"
 }
 
+# Dictionary of ID : Rank
+# To be updated (maybe swap to API mapping calls) as new ranks are added
+RANK_MAPPING = {
+    0 : "Obscurus (unranked)",
+    1 : "Initiate",
+    2 : "Seeker",
+    3 : "Acolyte",
+    4 : "Sentinel",
+    5 : "Mystic",
+    6 : "Ritualist",
+    7 : "Emissary",
+    8 : "Oracle",
+    9 : "Phantom",
+    10 : "Ascendant",
+    11 : "Eternus"
+}
+
 class WorkerSignals(QObject):
     # This sends the API result.
     finished = Signal(object)
@@ -100,6 +117,7 @@ class MainWindow(QWidget):
         self.input.setPlaceholderText("Account ID")
         self.button = QPushButton("Search")
         self.status = QLabel("")
+        self.rank_label = QLabel("")
         self.table = QTableWidget(0, len(COLUMNS))
         self.table.setHorizontalHeaderLabels(COLUMNS)
         self.table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
@@ -115,6 +133,7 @@ class MainWindow(QWidget):
         VLayout = QVBoxLayout(self)
         VLayout.addLayout(row)
         VLayout.addWidget(self.status)
+        VLayout.addWidget(self.rank_label)
         #VLayout.addWidget(self.output)
         VLayout.addWidget(self.table)
 
@@ -160,22 +179,35 @@ class MainWindow(QWidget):
         # Waits for the widgets to handle pending events to show loading while the thread works.
         self.button.setEnabled(False)
         self.status.setText("Loading...")
-        worker = ApiWorker(api.get_hero_stats, int(text))
+        worker = ApiWorker(api.fetch_player, int(text))
         worker.signals.finished.connect(self.on_result)
         worker.signals.failed.connect(self.on_error)
         self.pool.start(worker)
 
     # Thread success
     def on_result(self, data):
-        self.show_hero_stats(data)
-        self.status.setText(f"{len(data)} heroes")
+        self.show_hero_stats(data["heroes"])
+        self.rank_label.setText(format_rank(data["rank"]))
+        self.status.setText(f"{len(data['heroes'])} heroes")
         self.button.setEnabled(True)
 
     # Thread failure
     def on_error(self, message):
         self.table.setRowCount(0)
+        self.rank_label.setText("")
         self.status.setText(message)
         self.button.setEnabled(True)
+
+# Parses rank data and formats it into readable rank + subrank
+def format_rank(rank_data):
+    if not rank_data:
+        return "Rank: unavailable"
+    tier = rank_data.get("rank", 0)
+    sub = rank_data.get("subrank", 0)
+    name = RANK_MAPPING.get(tier, f"Tier {tier}")
+    if tier == 0:
+        return f"Rank: {name} "
+    return f"Rank: {name} {sub}"
 
 # This is for adding the icon to OS and taskbar for the app.
 def resource_path(relative):
